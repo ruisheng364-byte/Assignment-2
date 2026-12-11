@@ -1,0 +1,1069 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bang & Olufsen | Personal Mobility</title>
+
+<script type="module"
+src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js">
+</script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg: #101010;
+    --panel: #191919;
+    --white: #f5f5f2;
+    --muted: #929292;
+    --line: rgba(255,255,255,0.13);
+    --accent: #d8d5ce;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+
+nav {
+    height: 76px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.brand span {
+    font-weight: 300;
+}
+
+.nav-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+/* HERO */
+
+.hero {
+    padding: 55px 6% 20px;
+    text-align: center;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 400;
+    letter-spacing: -2px;
+}
+
+.hero p {
+    margin-top: 15px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+}
+
+/* PRODUCT VIEWER */
+
+.viewer-section {
+    width: 100%;
+    padding: 10px 5% 0;
+    position: relative;
+}
+
+.viewer-wrap {
+    max-width: 1200px;
+    height: min(67vh, 650px);
+    min-height: 390px;
+    margin: auto;
+    position: relative;
+    background: radial-gradient(
+        ellipse at center,
+        #292929 0%,
+        #171717 48%,
+        #101010 78%
+    );
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+model-viewer {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    --poster-color: transparent;
+    outline: none;
+}
+
+/* HOTSPOTS */
+
+.hotspot {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.9);
+    background: rgba(20,20,20,.8);
+    color: white;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: .3s;
+}
+
+.hotspot:hover,
+.hotspot[aria-expanded="true"] {
+    background: white;
+    color: black;
+    transform: scale(1.12);
+}
+
+.hotspot::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+    0% { transform: scale(.8); opacity: .8; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* HOTSPOT INFORMATION */
+
+.hotspot-card {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%) translateY(10px);
+    width: min(330px, 85%);
+    padding: 22px;
+    background: rgba(20,20,20,.96);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.hotspot-card.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+.hotspot-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 9px;
+}
+
+.hotspot-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.card-number {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #aaa;
+    margin-bottom: 12px;
+}
+
+/* VIEW CONTROLS */
+
+.viewer-controls {
+    max-width: 1200px;
+    margin: 18px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: #aaa;
+    padding: 11px 17px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .25s;
+}
+
+.control-btn:hover,
+.control-btn.active {
+    background: white;
+    color: black;
+    border-color: white;
+}
+
+.action-btn {
+    background: white;
+    color: black;
+    border: 1px solid white;
+    padding: 12px 22px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.action-btn:hover {
+    background: transparent;
+    color: white;
+}
+
+/* MATERIAL SECTION */
+
+.material-section {
+    padding: 75px 8%;
+    border-top: 1px solid var(--line);
+    margin-top: 65px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.section-heading h2 {
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.material-options {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.material-option {
+    width: 115px;
+    background: transparent;
+    color: white;
+    border: none;
+    text-align: left;
+    opacity: .55;
+    transition: .3s;
+}
+
+.material-option.active {
+    opacity: 1;
+}
+
+.swatch {
+    height: 65px;
+    width: 100%;
+    border: 1px solid rgba(255,255,255,.2);
+    margin-bottom: 13px;
+    transition: .3s;
+}
+
+.material-option.active .swatch {
+    outline: 1px solid white;
+    outline-offset: 4px;
+}
+
+.material-option span {
+    font-size: 11px;
+    display: block;
+}
+
+.material-option small {
+    color: var(--muted);
+    font-size: 9px;
+    display: block;
+    margin-top: 5px;
+}
+
+/* ANIMATION SECTION */
+
+.animation-section {
+    padding: 65px 8%;
+    background: #191919;
+}
+
+.animation-content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.animation-content h2 {
+    font-size: 27px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.animation-content > p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 540px;
+}
+
+.animation-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+.animation-status {
+    margin-top: 20px;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 6%;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* LOADING */
+
+.loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #171717;
+    z-index: 10;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #aaa;
+    transition: opacity .5s;
+}
+
+.loader.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media(max-width:700px) {
+    nav {
+        height: 65px;
+    }
+
+    .nav-label {
+        font-size: 8px;
+    }
+
+    .viewer-wrap {
+        height: 450px;
+        min-height: 350px;
+    }
+
+    .viewer-controls {
+        justify-content: center;
+    }
+
+    .control-group {
+        justify-content: center;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading p {
+        margin-top: 10px;
+    }
+
+    .material-section,
+    .animation-section {
+        padding: 45px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="brand">BANG <span>&</span> OLUFSEN</div>
+    <div class="nav-label">PERSONAL MOBILITY COLLECTION</div>
+</nav>
+
+<!-- INTRODUCTION -->
+
+<section class="hero">
+    <div class="eyebrow">DESIGNED AROUND YOU</div>
+    <h1>Move with confidence.</h1>
+    <p>A personal mobility companion designed for everyday independence.</p>
+</section>
+
+<!-- MAIN 3D PRODUCT -->
+
+<section class="viewer-section">
+
+<div class="viewer-wrap">
+
+    <div class="loader" id="loader">
+        LOADING EXPERIENCE...
+    </div>
+
+    <model-viewer
+        id="product"
+        src="FINAL COMBINE.glb"
+        camera-controls
+        interaction-prompt="none"
+        shadow-intensity="1"
+        exposure="1"
+        tone-mapping="neutral"
+        environment-image="neutral"
+        camera-orbit="35deg 75deg 1.2m"
+        field-of-view="30deg"
+        autoplay
+        animation-name="rotate"
+        ar="false"
+        interpolation-decay="150"
+        >
+
+        <!-- HOTSPOT 1: SCREEN -->
+
+        <button
+            class="hotspot"
+            slot="hotspot-screen"
+            data-position="0.12m 0.29m 0.02m"
+            data-normal="0m 0m 1m"
+            onclick="showHotspot('screen')">
+            1
+        </button>
+
+        <!-- HOTSPOT 2: FRAME -->
+
+        <button
+            class="hotspot"
+            slot="hotspot-frame"
+            data-position="0.02m 0.16m 0.02m"
+            data-normal="0m 0m 1m"
+            onclick="showHotspot('frame')">
+            2
+        </button>
+
+        <!-- HOTSPOT 3: SUPPORT -->
+
+        <button
+            class="hotspot"
+            slot="hotspot-support"
+            data-position="0.13m 0.07m -0.07m"
+            data-normal="0m 0m -1m"
+            onclick="showHotspot('support')">
+            3
+        </button>
+
+    </model-viewer>
+
+    <!-- HOTSPOT INFORMATION -->
+
+    <div class="hotspot-card" id="hotspotCard">
+
+        <div class="card-number" id="cardNumber">
+            FEATURE 01
+        </div>
+
+        <h3 id="cardTitle">Integrated Screen</h3>
+
+        <p id="cardDescription">
+            Intelligent everyday item tracking.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- CAMERA AND PRODUCT CONTROLS -->
+
+<div class="viewer-controls">
+
+    <div class="control-group">
+
+        <button class="control-btn active"
+        onclick="setCamera('front',this)">FRONT</button>
+
+        <button class="control-btn"
+        onclick="setCamera('back',this)">BACK</button>
+
+        <button class="control-btn"
+        onclick="setCamera('left',this)">LEFT</button>
+
+        <button class="control-btn"
+        onclick="setCamera('right',this)">RIGHT</button>
+
+        <button class="control-btn"
+        onclick="setCamera('top',this)">TOP</button>
+
+    </div>
+
+    <button class="action-btn" onclick="toggleExplode()">
+        EXPLODED VIEW ↗
+    </button>
+
+</div>
+
+</section>
+
+<!-- MATERIAL SELECTION -->
+
+<section class="material-section">
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">PERSONALISE YOUR EXPERIENCE</div>
+            <h2>Choose your finish.</h2>
+        </div>
+
+        <p id="materialName">Edition 01 — Original</p>
+    </div>
+
+    <div class="material-options">
+
+        <button
+        class="material-option active"
+        onclick="changeMaterial('v1','Edition 01 — Original',this)">
+
+            <div class="swatch"
+            style="background:linear-gradient(135deg,#292929,#555)"></div>
+
+            <span>Edition 01</span>
+            <small>Original</small>
+
+        </button>
+
+        <button
+        class="material-option"
+        onclick="changeMaterial('v2','Edition 02 — Warm',this)">
+
+            <div class="swatch"
+            style="background:linear-gradient(135deg,#c6b99d,#82745f)"></div>
+
+            <span>Edition 02</span>
+            <small>Warm</small>
+
+        </button>
+
+        <button
+        class="material-option"
+        onclick="changeMaterial('v3','Edition 03 — Mist',this)">
+
+            <div class="swatch"
+            style="background:linear-gradient(135deg,#a5a0c4,#7398b8)"></div>
+
+            <span>Edition 03</span>
+            <small>Mist</small>
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ANIMATION / MECHANISM SECTION -->
+
+<section class="animation-section">
+
+    <div class="animation-content">
+
+        <div class="eyebrow">ENGINEERED TO MOVE</div>
+
+        <h2>Every detail has a purpose.</h2>
+
+        <p>
+            Explore the mechanisms behind the product.
+            Discover the swinging support and the individual
+            structural components through interactive animation.
+        </p>
+
+        <div class="animation-buttons">
+
+            <button class="action-btn"
+            onclick="toggleSupport()">
+                SWING SUPPORT ↗
+            </button>
+
+            <button class="control-btn"
+            onclick="resetProduct()">
+                RESET MODEL
+            </button>
+
+        </div>
+
+        <div class="animation-status" id="animationStatus">
+            PRODUCT READY
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div>BANG & OLUFSEN</div>
+    <div>PERSONAL MOBILITY DESIGN</div>
+</footer>
+
+
+<script>
+
+const viewer = document.getElementById('product');
+
+const loader = document.getElementById('loader');
+
+const statusText = document.getElementById('animationStatus');
+
+const hotspotCard = document.getElementById('hotspotCard');
+
+let exploded = false;
+let supportOpen = false;
+let activeHotspot = null;
+let currentAnimation = null;
+
+
+// WAIT FOR MODEL TO LOAD
+
+viewer.addEventListener('load', () => {
+
+    loader.classList.add('hidden');
+
+    console.log('Model successfully loaded.');
+
+    console.log('Available animations:',
+        viewer.availableAnimations);
+
+    console.log('Available material variants:',
+        viewer.availableVariants);
+
+    // Apply first material variant
+    viewer.variantName = 'v1';
+
+    // Stop initial animation at its opening pose
+    viewer.pause();
+
+});
+
+viewer.addEventListener('error', (event) => {
+
+    console.error('Model loading error:', event);
+
+    loader.textContent = 'MODEL FAILED TO LOAD';
+
+});
+
+
+// MATERIAL VARIATIONS
+
+function changeMaterial(variant, name, button) {
+
+    if (!viewer.loaded) return;
+
+    viewer.variantName = variant;
+
+    document.querySelectorAll('.material-option')
+    .forEach(option => option.classList.remove('active'));
+
+    button.classList.add('active');
+
+    document.getElementById('materialName').textContent = name;
+
+}
+
+
+// CAMERA POSITIONS
+
+const cameraViews = {
+
+    front: {
+        orbit: '0deg 75deg 1.2m',
+        target: '0m 0.18m 0m'
+    },
+
+    back: {
+        orbit: '180deg 75deg 1.2m',
+        target: '0m 0.18m 0m'
+    },
+
+    left: {
+        orbit: '-90deg 75deg 1.2m',
+        target: '0m 0.18m 0m'
+    },
+
+    right: {
+        orbit: '90deg 75deg 1.2m',
+        target: '0m 0.18m 0m'
+    },
+
+    top: {
+        orbit: '0deg 5deg 1.2m',
+        target: '0m 0.18m 0m'
+    }
+
+};
+
+
+function setCamera(view, button) {
+
+    const position = cameraViews[view];
+
+    if (!position) return;
+
+    viewer.cameraTarget = position.target;
+
+    viewer.cameraOrbit = position.orbit;
+
+    viewer.jumpCameraToGoal();
+
+    document.querySelectorAll('.control-group .control-btn')
+    .forEach(btn => btn.classList.remove('active'));
+
+    button.classList.add('active');
+
+}
+
+
+// HOTSPOT CONTENT
+
+const hotspotData = {
+
+    screen: {
+        number: 'FEATURE 01',
+        title: 'Intelligent Screen',
+        description:
+        'An integrated display allows residents to view their personal belongings. The built-in scanning concept helps keep track of essential items such as phones, wallets and personal care products.'
+    },
+
+    frame: {
+        number: 'FEATURE 02',
+        title: 'Structural Frame',
+        description:
+        'The main frame provides the structural foundation of the product, supporting its storage components and creating a stable, organised personal mobility companion.'
+    },
+
+    support: {
+        number: 'FEATURE 03',
+        title: 'Swing-out Support',
+        description:
+        'An integrated support mechanism swings outward to provide additional physical support when the resident needs assistance while moving.'
+    }
+
+};
+
+
+function showHotspot(feature) {
+
+    if (activeHotspot === feature) {
+
+        hotspotCard.classList.remove('active');
+
+        activeHotspot = null;
+
+        return;
+
+    }
+
+    const data = hotspotData[feature];
+
+    document.getElementById('cardNumber').textContent =
+        data.number;
+
+    document.getElementById('cardTitle').textContent =
+        data.title;
+
+    document.getElementById('cardDescription').textContent =
+        data.description;
+
+    hotspotCard.classList.add('active');
+
+    activeHotspot = feature;
+
+}
+
+
+// PLAY ANIMATION IN FORWARD DIRECTION
+
+function playAnimation(name, reverse = false) {
+
+    if (!viewer.loaded) return;
+
+    if (!viewer.availableAnimations.includes(name)) {
+
+        statusText.textContent =
+            'ANIMATION NOT FOUND: ' + name;
+
+        console.warn('Animation not found:', name);
+
+        return;
+
+    }
+
+    viewer.pause();
+
+    viewer.animationName = name;
+
+    viewer.timeScale = reverse ? -1 : 1;
+
+    if (reverse) {
+
+        viewer.currentTime = viewer.duration;
+
+    } else {
+
+        viewer.currentTime = 0;
+
+    }
+
+    viewer.play();
+
+    currentAnimation = name;
+
+}
+
+
+// EXPLODED VIEW
+
+function toggleExplode() {
+
+    if (!viewer.loaded) return;
+
+    hotspotCard.classList.remove('active');
+
+    activeHotspot = null;
+
+    if (!exploded) {
+
+        viewer.pause();
+
+        // Dramatic camera pullback
+        viewer.cameraOrbit = '35deg 75deg 1.65m';
+
+        viewer.jumpCameraToGoal();
+
+        playAnimation('explode');
+
+        exploded = true;
+
+        statusText.textContent =
+            'EXPLODED VIEW — COMPONENTS SEPARATING';
+
+    } else {
+
+        playAnimation('explode', true);
+
+        exploded = false;
+
+        statusText.textContent =
+            'RETURNING TO ORIGINAL FORM';
+
+    }
+
+}
+
+
+// SUPPORT SWING ANIMATION
+
+function toggleSupport() {
+
+    if (!viewer.loaded) return;
+
+    if (!supportOpen) {
+
+        playAnimation('rotate');
+
+        supportOpen = true;
+
+        statusText.textContent =
+            'SUPPORT — SWINGING OUT';
+
+    } else {
+
+        playAnimation('rotate', true);
+
+        supportOpen = false;
+
+        statusText.textContent =
+            'SUPPORT — RETURNING';
+
+    }
+
+}
+
+
+// CLICK MODEL TO TRIGGER EXPLODED VIEW
+
+viewer.addEventListener('click', (event) => {
+
+    if (event.target.closest &&
+        event.target.closest('.hotspot')) return;
+
+    if (exploded) return;
+
+    toggleExplode();
+
+});
+
+
+// RESET PRODUCT
+
+function resetProduct() {
+
+    if (!viewer.loaded) return;
+
+    viewer.pause();
+
+    viewer.timeScale = 1;
+
+    viewer.animationName = 'explode';
+
+    viewer.currentTime = 0;
+
+    viewer.pause();
+
+    exploded = false;
+
+    supportOpen = false;
+
+    currentAnimation = null;
+
+    hotspotCard.classList.remove('active');
+
+    activeHotspot = null;
+
+    viewer.cameraTarget = '0m 0.18m 0m';
+
+    viewer.cameraOrbit = '35deg 75deg 1.2m';
+
+    viewer.jumpCameraToGoal();
+
+    document.querySelectorAll('.control-group .control-btn')
+    .forEach(btn => btn.classList.remove('active'));
+
+    document.querySelector('.control-group .control-btn')
+    .classList.add('active');
+
+    statusText.textContent = 'PRODUCT RESET — READY';
+
+}
+
+
+// ANIMATION COMPLETION
+
+viewer.addEventListener('finished', () => {
+
+    viewer.pause();
+
+    if (currentAnimation === 'explode') {
+
+        if (exploded) {
+
+            statusText.textContent =
+                'EXPLODED VIEW — COMPLETE';
+
+        } else {
+
+            statusText.textContent =
+                'PRODUCT ASSEMBLED';
+
+        }
+
+    }
+
+    if (currentAnimation === 'rotate') {
+
+        statusText.textContent =
+            supportOpen
+            ? 'SUPPORT — OPEN'
+            : 'SUPPORT — CLOSED';
+
+    }
+
+});
+
+
+// CLOSE HOTSPOT CARD WHEN CLICKING OUTSIDE
+
+document.addEventListener('click', (event) => {
+
+    if (
+        !event.target.closest('.hotspot') &&
+        !event.target.closest('.hotspot-card')
+    ) {
+
+        hotspotCard.classList.remove('active');
+
+        activeHotspot = null;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
